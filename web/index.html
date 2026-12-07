@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>esp32-mbus Web Installer</title>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --panel: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #2f81f7;
+      --accent-hover: #388bfd;
+      --warn-bg: #2d2111;
+      --warn-border: #9e6a03;
+      --warn-text: #e3b341;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg);
+      color: var(--text);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    main {
+      width: 100%;
+      max-width: 560px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+    }
+    .install-box {
+      margin: 22px 0;
+      padding: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .steps {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 14px;
+    }
+    .steps li { margin-bottom: 4px; }
+    esp-web-install-button {
+      --esp-tools-button-color: var(--accent);
+      --esp-tools-button-text-color: #ffffff;
+      --esp-tools-button-border-radius: 6px;
+    }
+    .notice {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 14px;
+    }
+    h2 {
+      margin: 22px 0 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 7px 10px;
+      text-align: center;
+    }
+    th {
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 500;
+    }
+    td:first-child, th:first-child {
+      text-align: left;
+      font-weight: 500;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--bg);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+    footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>esp32-mbus</h1>
+    <p>
+      Wireless M-Bus (T1 and C1, 868.95 MHz) receiver firmware for an ESP32-C6 with a CC1101 radio.
+      Streams CRC-checked telegrams as JSON lines over USB for
+      <a href="https://github.com/localserverz/wmbus2mqtt">wmbus2mqtt</a>.
+    </p>
+
+    <div class="install-box">
+      <ol class="steps">
+        <li>Plug the ESP32-C6 board into this computer over USB.</li>
+        <li>Click <strong>Connect</strong> and select the <code>USB JTAG/serial debug unit</code> port.</li>
+        <li>Choose <strong>Install esp32-mbus</strong>, or open <strong>Logs &amp; Console</strong> to inspect JSON output.</li>
+      </ol>
+      <esp-web-install-button manifest="./manifest.json">
+        <span slot="unsupported" class="notice">
+          Your browser does not support Web Serial. Open this page in Chrome or Edge on desktop, or flash with <code>esptool</code> from <a href="https://github.com/localserverz/esp32-mbus/releases">Releases</a>.
+        </span>
+        <span slot="not-allowed" class="notice">
+          Web Serial requires HTTPS or localhost.
+        </span>
+      </esp-web-install-button>
+    </div>
+
+    <h2>Pinout (IMMRMKW Sub-GHz Bridge)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Signal</th>
+          <th>SCK</th>
+          <th>MOSI</th>
+          <th>MISO</th>
+          <th>CSN</th>
+          <th>GDO0</th>
+          <th>LED</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>ESP32-C6 GPIO</td>
+          <td>6</td>
+          <td>7</td>
+          <td>2</td>
+          <td>18</td>
+          <td>15</td>
+          <td>19</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer>
+      <a href="https://github.com/localserverz/esp32-mbus">GitHub Repository</a>
+      <a href="https://github.com/localserverz/esp32-mbus/releases">Firmware Releases</a>
+      <a href="https://github.com/localserverz/wmbus2mqtt">wmbus2mqtt</a>
+    </footer>
+  </main>
+</body>
+</html>
